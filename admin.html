@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibraMusic — Panel de Administración</title>
+    <meta name="description" content="Panel administrativo seguro de VibraMusic para gestionar usuarios, estadísticas, música destacada y configuración." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/web/css/theme.css" />
+    <link rel="stylesheet" href="/web/css/dash.css" />
+    <link rel="stylesheet" href="/web/css/admin.css" />
+  </head>
+  <body>
+    <div id="adminLoginScreen" class="admin-login-wrap">
+      <div class="admin-login-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="/web/dash.html" class="brand-mark">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="#10B981" />
+              <path
+                d="M9 18v-4M13.5 22V10M18 20v-8M22.5 17v-2"
+                stroke="#04130D"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>VibraMusic Admin</span>
+          </a>
+        </div>
+
+        <div>
+          <h1 style="font-size:22px;font-weight:700;">Acceso administrativo</h1>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--text-secondary);">
+            Inicia sesión con una cuenta de Administrador u Owner verificada.
+          </p>
+        </div>
+
+        <div id="adminLoginAlert" class="auth-alert" role="status"></div>
+
+        <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-field">
+            <label for="adminEmail">Correo de administrador</label>
+            <input
+              type="email"
+              id="adminEmail"
+              class="form-input"
+              placeholder="admin@vibramusic.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="adminPassword">Contraseña</label>
+            <input
+              type="password"
+              id="adminPassword"
+              class="form-input"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button type="submit" id="adminLoginBtn" class="btn btn-primary" style="width:100%;min-height:46px;">
+            Ingresar al panel
+          </button>
+        </form>
+
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);padding-top:8px;border-top:1px solid var(--border-hairline);">
+          <a href="/web/dash.html">Volver a VibraMusic</a>
+          <a href="/web/login.html">Login de usuarios</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminAppScreen" class="admin-shell" style="display:none;">
+      <aside class="admin-sidebar">
+        <div>
+          <a href="/web/dash.html" class="brand-mark" style="padding:0 8px;">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="#10B981" />
+              <path
+                d="M9 18v-4M13.5 22V10M18 20v-8M22.5 17v-2"
+                stroke="#04130D"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>VibraMusic</span>
+          </a>
+
+          <nav class="admin-nav" aria-label="Secciones de administración">
+            <button type="button" class="nav-item is-active" data-admin-tab="stats">
+              <span>Estadísticas</span>
+            </button>
+            <button type="button" class="nav-item" data-admin-tab="users">
+              <span>Usuarios</span>
+            </button>
+            <button type="button" class="nav-item" data-admin-tab="featured">
+              <span>Canciones destacadas</span>
+            </button>
+            <button type="button" class="nav-item" data-admin-tab="settings">
+              <span>Configuración web</span>
+            </button>
+          </nav>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;padding:8px;">
+          <div style="font-size:13px;font-weight:600;" id="adminWhoName"></div>
+          <div style="font-size:12px;color:var(--text-muted);" id="adminWhoRole"></div>
+          <a href="/web/dash.html" class="btn btn-secondary" style="width:100%;">Ir al reproductor</a>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger" style="width:100%;">
+            Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <h1 id="adminSectionTitle" style="font-size:19px;font-weight:700;">Estadísticas de la plataforma</h1>
+          <button type="button" id="adminRefreshBtn" class="btn btn-secondary">Actualizar datos</button>
+        </header>
+
+        <main id="adminContent" class="admin-content"></main>
+      </div>
+    </div>
+
+    <script type="module" src="/web/js/admin.js"></script>
+  </body>
+</html>
