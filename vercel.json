@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/", "destination": "/web/dash.html" },
+    { "source": "/dash", "destination": "/web/dash.html" },
+    { "source": "/dash.html", "destination": "/web/dash.html" },
+    { "source": "/login", "destination": "/web/login.html" },
+    { "source": "/login.html", "destination": "/web/login.html" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/api/(.*)", "destination": "/api/index.ts" }
+  ]
+}
