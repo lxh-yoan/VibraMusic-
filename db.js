@@ -2,9 +2,13 @@ import path from 'node:path';
 import Database from 'better-sqlite3';
 import bcrypt from 'bcryptjs';
 
-const DB_PATH = path.resolve(process.cwd(), 'vibramusic.db');
+const DB_PATH = process.env.VERCEL
+  ? '/tmp/vibramusic.db'
+  : path.resolve(process.cwd(), 'vibramusic.db');
 const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
+if (!process.env.VERCEL) {
+  db.pragma('journal_mode = WAL');
+}
 db.pragma('foreign_keys = ON');
 
 export const ADMIN1_EMAIL = (process.env.ADMIN1_EMAIL || 'jhoan@owner.com').trim().toLowerCase();
