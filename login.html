@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibraMusic — Iniciar sesión o registrarse</title>
+    <meta
+      name="description"
+      content="Accede a tu cuenta de VibraMusic para guardar playlists, favoritos e historial."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="auth-layout">
+      <section class="auth-showcase" aria-hidden="true">
+        <div class="auth-showcase-top">
+          <a href="dash.html" class="brand-mark">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="9" fill="#10B981" />
+              <path
+                d="M9 18v-4M13.5 22V10M18 20v-8M22.5 17v-2"
+                stroke="#04130D"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>VibraMusic</span>
+          </a>
+        </div>
+
+        <div class="auth-showcase-visual">
+          <svg width="280" height="280" viewBox="0 0 280 280" fill="none">
+            <circle cx="140" cy="140" r="124" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+            <circle cx="140" cy="140" r="96" stroke="rgba(16,185,129,0.22)" stroke-width="1.5" />
+            <circle cx="140" cy="140" r="68" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+            <circle cx="140" cy="140" r="34" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="2" />
+            <path
+              d="M116 150v-20M128 164v-48M140 158v-36M152 168v-56M164 148v-16"
+              stroke="#10B981"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="auth-showcase-bottom">
+          <h2 class="auth-showcase-title">Tu música, tus listas, siempre contigo</h2>
+          <p class="auth-showcase-copy">
+            Guarda tus canciones favoritas, arma playlists personalizadas y retoma tu historial desde
+            cualquier computadora o teléfono.
+          </p>
+        </div>
+      </section>
+
+      <main class="auth-form-panel">
+        <div class="auth-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a href="dash.html" class="brand-mark">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="9" fill="#10B981" />
+                <path
+                  d="M9 18v-4M13.5 22V10M18 20v-8M22.5 17v-2"
+                  stroke="#04130D"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>VibraMusic</span>
+            </a>
+          </div>
+
+          <div>
+            <h1 id="authHeading" style="font-size:24px;font-weight:700;">Bienvenido de vuelta</h1>
+            <p id="authSubheading" style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">
+              Ingresa con tu correo para sincronizar tu biblioteca.
+            </p>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" id="tabLogin" class="auth-tab is-active" role="tab" aria-selected="true">
+              Iniciar sesión
+            </button>
+            <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">
+              Crear cuenta
+            </button>
+          </div>
+
+          <div id="authAlert" class="auth-alert" role="status"></div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="auth-form">
+            <div class="auth-field">
+              <label for="loginEmail">Correo electrónico</label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="auth-input"
+                placeholder="tu@correo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="auth-field">
+              <label for="loginPassword">Contraseña</label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="auth-input"
+                placeholder="Tu contraseña"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;min-height:46px;">
+              Entrar a VibraMusic
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form" style="display:none;">
+            <div class="auth-field">
+              <label for="regName">Nombre de usuario</label>
+              <input
+                type="text"
+                id="regName"
+                class="auth-input"
+                placeholder="Ej. Camila Rivera"
+                minlength="2"
+                maxlength="60"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="auth-field">
+              <label for="regEmail">Correo electrónico</label>
+              <input
+                type="email"
+                id="regEmail"
+                class="auth-input"
+                placeholder="tu@correo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="auth-field">
+              <label for="regPassword">Contraseña (mínimo 6 caracteres)</label>
+              <input
+                type="password"
+                id="regPassword"
+                class="auth-input"
+                placeholder="Crea una contraseña segura"
+                minlength="6"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            <button type="submit" id="regSubmitBtn" class="btn btn-primary" style="width:100%;min-height:46px;">
+              Crear cuenta
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <a href="dash.html">Explorar sin cuenta</a>
+            <a href="admin.html">Acceso administrador</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
