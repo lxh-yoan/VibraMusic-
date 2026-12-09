@@ -1,6 +1,0 @@
-{
-  "name": "VibraMusic",
-  "description": "Plataforma de streaming musical inspirada en Spotify con integración oficial de Audius, playlists personalizadas, favoritos, historial y panel de administración.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
