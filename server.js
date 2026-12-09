@@ -1028,6 +1028,10 @@ app.use((_req, res) => {
   res.status(404).send('Ruta no encontrada.');
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`VibraMusic servidor activo en http://0.0.0.0:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`VibraMusic servidor activo en http://0.0.0.0:${PORT}`);
+  });
+}
+
+export default app;
