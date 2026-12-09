@@ -1,0 +1,20 @@
+{
+  "name": "vibramusic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "NODE_ENV=production node server.js",
+    "build": "node --check server.js db.js audius.js app.js auth.js admin.js",
+    "lint": "node --check server.js db.js audius.js app.js auth.js admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
